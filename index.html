@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dhruvil Kumbhani | Cybersecurity & IST</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resume and portfolio of Dhruvil Kumbhani, Information Systems & Technology student with a double major in Cyber Security and National Security.">
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #111827;
+      --border: #1f2937;
+      --chip-bg: #111827;
+      --chip-border: #1f2937;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.8);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --transition-fast: 150ms ease-out;
+      --transition-med: 200ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px 20px 24px;
+      margin-bottom: 28px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, #1e293b, #020617 55%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      opacity: 0.18;
+      background:
+        radial-gradient(circle at 0% 0%, #22c55e 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, #4f46e5 0, transparent 55%),
+        radial-gradient(circle at 0% 100%, #06b6d4 0, transparent 55%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .name {
+      font-size: clamp(1.9rem, 3vw, 2.35rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    .tagline span {
+      color: #a5b4fc;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 0.8rem;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    .chip strong {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .chip a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .chip a:hover {
+      text-decoration: underline;
+    }
+
+    .primary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1, #22d3ee);
+      color: white;
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(79, 70, 229, 0.6);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: rgba(191, 219, 254, 0.7);
+      text-decoration: none;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section {
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #020617 0, #020617 45%, #000 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 16px 16px 14px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .card h2 {
+      font-size: 0.9rem;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .entry {
+      margin-bottom: 10px;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+
+    .entry-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .entry-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .entry-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.83rem;
+      color: #d1d5db;
+    }
+
+    .bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: #6366f1;
+      font-size: 0.8rem;
+      top: 1px;
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .project {
+      padding: 8px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: radial-gradient(circle at top left, #020617 0, #020617 45%, #000 100%);
+      transition: border-color var(--transition-med), transform var(--transition-med),
+        box-shadow var(--transition-med), background var(--transition-med);
+    }
+
+    .project:hover {
+      border-color: rgba(129, 140, 248, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 1);
+      background: radial-gradient(circle at top left, #0b1120 0, #020617 40%, #000 100%);
+    }
+
+    .project-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+
+    .project-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .project-link {
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+
+    .project-link a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+
+    .project-link a:hover {
+      text-decoration: underline;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .skill-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.76rem;
+      color: #e5e7eb;
+    }
+
+    .subheading {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+
+    .cert-list {
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    .cert-list li {
+      margin-bottom: 3px;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="header-content">
+        <div class="name-line">
+          <div>
+            <div class="name">Dhruvil Kumbhani</div>
+            <div class="tagline">
+              Information Systems & Technology student, double majoring in
+              <span>Cyber Security</span> and <span>National Security</span> at CSUSB.
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="chip">
+            <strong>Email</strong> <a href="mailto:dskumbhani2003@gmail.com">dskumbhani2003@gmail.com</a>
+          </div>
+          <div class="chip">
+            <strong>Phone</strong> <a href="tel:+19097062524">+1 909-706-2524</a>
+          </div>
+          <div class="chip">
+            <strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/in/dhruvil-kumbhani-717a87370/" target="_blank" rel="noopener">
+              /in/dhruvil-kumbhani-717a87370
+            </a>
+          </div>
+          <div class="chip">
+            <strong>GitHub</strong>
+            <a href="https://github.com/DHRUVIL26262003" target="_blank" rel="noopener">
+              @DHRUVIL26262003
+            </a>
+          </div>
+        </div>
+
+        <div class="primary-actions">
+          <a class="btn btn-primary" href="#experience">View Experience</a>
+          <a class="btn btn-ghost" href="#projects">View Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left column: Education + Experience + Projects -->
+      <div>
+        <section id="education" class="card">
+          <h2>Education</h2>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">
+                B.S. Information Systems & Technology
+              </div>
+              <div class="entry-meta">
+                Expected May 2027 · GPA 3.48
+              </div>
+            </div>
+            <div class="entry-sub">
+              California State University, San Bernardino · Double Major: Cyber Security & National Security
+            </div>
+            <div class="subheading">Honors & Awards</div>
+            <ul class="bullets">
+              <li>Dean's List, Spring 2024 and Fall 2024.</li>
+              <li>School of Cyber & Decision Sciences Scholarship, Fall 2025.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="experience" class="card">
+          <h2>Professional Experience</h2>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Security Operations Center Analyst</div>
+              <div class="entry-meta">Sep 2025 – Present · CSUSB</div>
+            </div>
+            <div class="entry-sub">
+              California State University, San Bernardino
+            </div>
+            <ul class="bullets">
+              <li>Reduced incident response time by 25% through analysis of network traffic, firewall logs, and IDS/IPS alerts using SIEM tools.</li>
+              <li>Strengthened threat detection by monitoring anomalies across XDR agents, email filtering, and DLP systems.</li>
+              <li>Improved escalation efficiency by building investigations from logs and events and following structured escalation procedures.</li>
+              <li>Enhanced insider threat detection by tracking privilege escalations originating from security incidents.</li>
+              <li>Contributed to threat intelligence by using information-sharing memberships to identify emerging attack patterns.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Community Services Officer</div>
+              <div class="entry-meta">May 2023 – Present · CSUSB Police Dept.</div>
+            </div>
+            <div class="entry-sub">
+              California State University, San Bernardino Police Department
+            </div>
+            <ul class="bullets">
+              <li>Supported event security and crowd management by enforcing safety protocols and cybersecurity policies to prevent unauthorized access and breaches.</li>
+              <li>Observed and reported suspicious activity using critical thinking and technical problem-solving, strengthening cybersecurity threat monitoring and reporting.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="projects" class="card">
+          <h2>Academic Projects & Competitions</h2>
+
+          <div class="project-list">
+            <div class="project">
+              <div class="project-title-row">
+                <div class="project-title">Digital Forensics Training Program</div>
+                <div class="project-tag">Co-Leader</div>
+              </div>
+              <ul class="bullets">
+                <li>Led weekly one-hour sessions teaching fundamentals of digital forensics to college students.</li>
+                <li>Provided hands-on training with tools such as Autopsy, FTK Imager, and Wireshark.</li>
+                <li>Created educational materials and practical exercises based on real-world forensic cases and techniques.</li>
+              </ul>
+            </div>
+
+            <div class="project">
+              <div class="project-title-row">
+                <div class="project-title">National Cyber League (NCL)</div>
+                <div class="project-tag">Cybersecurity Competitor</div>
+              </div>
+              <ul class="bullets">
+                <li>Competed in team-based challenges in cryptography, network traffic analysis, and digital forensics; ranked 41st of 458 teams in 2025.</li>
+                <li>Decrypted a homophonic cipher by mapping number-to-letter patterns in an encrypted message.</li>
+                <li>Recovered a binary-encoded flag from SYN retransmissions in a PCAP file and decoded it to reveal the message.</li>
+                <li>Used Wireshark for traffic analysis and CyberChef to decode encrypted data and analyze formats.</li>
+              </ul>
+            </div>
+
+            <div class="project">
+              <div class="project-title-row">
+                <div class="project-title">Port Scanner Web</div>
+                <div class="project-tag">Developer</div>
+              </div>
+              <ul class="bullets">
+                <li>Built a web-based port scanner that reports open TCP/UDP ports and basic services.</li>
+                <li>Developed the web UI and overall interaction design for an engaging user experience.</li>
+                <li>Wrote setup documentation and prepared the project for containerized deployment.</li>
+              </ul>
+              <div class="project-link">
+                GitHub:
+                <a href="https://github.com/DHRUVIL26262003/-port-scanner-web" target="_blank" rel="noopener">
+                  github.com/DHRUVIL26262003/-port-scanner-web
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column: Skills + Certifications -->
+      <div>
+        <section class="card">
+          <h2>Skills</h2>
+
+          <div class="subheading">Security & Analysis</div>
+          <div class="skills-grid">
+            <span class="skill-chip">Incident Response</span>
+            <span class="skill-chip">Threat Analysis</span>
+            <span class="skill-chip">Vulnerability Assessment</span>
+            <span class="skill-chip">Digital Forensics</span>
+            <span class="skill-chip">Malware Analysis</span>
+            <span class="skill-chip">Cryptography & PKI</span>
+          </div>
+
+          <div class="subheading">Tools & Platforms</div>
+          <div class="skills-grid">
+            <span class="skill-chip">SIEM</span>
+            <span class="skill-chip">XDR</span>
+            <span class="skill-chip">Email Security</span>
+            <span class="skill-chip">DLP</span>
+            <span class="skill-chip">Wireshark</span>
+            <span class="skill-chip">Autopsy</span>
+            <span class="skill-chip">FTK Imager</span>
+            <span class="skill-chip">Windows</span>
+            <span class="skill-chip">Linux</span>
+            <span class="skill-chip">Networking</span>
+          </div>
+
+          <div class="subheading">Programming & General</div>
+          <div class="skills-grid">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">C</span>
+            <span class="skill-chip">Java</span>
+            <span class="skill-chip">Pentesting</span>
+            <span class="skill-chip">Microsoft Excel</span>
+            <span class="skill-chip">PowerPoint</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Certifications</h2>
+          <ul class="cert-list">
+            <li>CompTIA Security+ (In progress)</li>
+            <li>CompTIA PenTest+ (In progress)</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Dhruvil Kumbhani · Cyber Security & National Security Student
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
